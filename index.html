@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistan Housing Finance Margins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE6;
+  --border: #E0DDD5;
+  --text: #1A1814;
+  --muted: #7A7670;
+  --nbfc: #4A3F8F;
+  --bank: #1A5C9E;
+  --builder: #C04A1A;
+  --green: #1A7A50;
+  --accent: #C04A1A;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 60px;
+}
+
+header {
+  background: var(--text);
+  color: #F7F5F0;
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.5);
+  margin-bottom: 12px;
+}
+
+header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #F7F5F0;
+  margin-bottom: 10px;
+}
+
+header h1 span {
+  color: #E8A87C;
+}
+
+header p {
+  font-size: 14px;
+  color: rgba(247,245,240,0.55);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  margin-top: 36px;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ctrl {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.ctrl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.ctrl-name {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ctrl-val {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--text);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--text);
+}
+input[type=range]::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--text);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--text);
+}
+
+.ctrl-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.card-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.badge-nbfc { background: #EAE7F8; color: #3A2F7A; }
+.badge-bank { background: #E0EBF7; color: #0F4278; }
+.badge-builder { background: #F8EAE0; color: #8A2E06; }
+
+.card-hero {
+  padding: 18px 18px 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.hero-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.hero-unit {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.hero-label {
+  padding: 0 18px 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.card-rows {
+  border-top: 1px solid var(--border);
+  padding: 10px 0 4px;
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 18px;
+}
+
+.row-label { font-size: 12px; color: var(--muted); }
+.row-value { font-size: 12px; font-weight: 500; color: var(--text); }
+.row-value.pos { color: var(--green); }
+.row-value.neg { color: var(--accent); }
+
+.summary-bar {
+  background: var(--text);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.sum-item { text-align: center; }
+
+.sum-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #F7F5F0;
+  line-height: 1;
+}
+
+.sum-lbl {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.45);
+  margin-top: 5px;
+}
+
+.sum-divider {
+  width: 1px;
+  background: rgba(247,245,240,0.1);
+  align-self: stretch;
+}
+
+.progress-wrap {
+  margin-top: 20px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+
+.prog-seg {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+thead tr { border-bottom: 1px solid var(--border); }
+thead th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+tbody tr:hover { background: var(--surface2); }
+tbody tr:last-child { border-bottom: none; }
+tbody td {
+  padding: 9px 10px;
+  color: var(--text);
+}
+td.pos { color: var(--green); font-weight: 500; }
+td.neg { color: var(--accent); font-weight: 500; }
+
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.footnote {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  line-height: 1.6;
+}
+
+@media (max-width: 540px) {
+  header { padding: 36px 20px 32px; }
+  .sum-divider { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Pakistan Housing Finance</p>
+  <h1>Margin <span>&amp; ROI</span> Calculator</h1>
+  <p>Model returns for a Specialized NBFC, Partner Bank, and Builder under Pakistan's current interest rate environment.</p>
+</header>
+
+<div class="container">
+
+  <section>
+    <div class="section-label">Inputs</div>
+    <div class="controls-grid">
+      <div class="ctrl">
+        <div class="ctrl-top">
+          <span class="ctrl-name">1-Year KIBOR (%)</span>
+          <span class="ctrl-val" id="v-kibor">12.0%</span>
+        </div>
+        <input type="range" id="kibor" min="9" max="16" step="0.5" value="12">
+        <div class="ctrl-range"><span>9%</span><span>16%</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top">
+          <span class="ctrl-name">NBFC spread (%)</span>
+          <span class="ctrl-val" id="v-nbfc-sp">3.0%</span>
+        </div>
+        <input type="range" id="nbfc-sp" min="2" max="5" step="0.25" value="3">
+        <div class="ctrl-range"><span>2%</span><span>5%</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top">
+          <span class="ctrl-name">Bank / FI spread (%)</span>
+          <span class="ctrl-val" id="v-bank-sp">3.5%</span>
+        </div>
+        <input type="range" id="bank-sp" min="2.5" max="5" step="0.25" value="3.5">
+        <div class="ctrl-range"><span>2.5%</span><span>5%</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top">
+          <span class="ctrl-name">NBFC ops overhead (%)</span>
+          <span class="ctrl-val" id="v-overhead">1.0%</span>
+        </div>
+        <input type="range" id="overhead" min="0.5" max="3" step="0.25" value="1">
+        <div class="ctrl-range"><span>0.5%</span><span>3%</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top">
+          <span class="ctrl-name">Project cost (Rs. M)</span>
+          <span class="ctrl-val" id="v-cost">3,000</span>
+        </div>
+        <input type="range" id="cost" min="500" max="8000" step="100" value="3000">
+        <div class="ctrl-range"><span>500M</span><span>8,000M</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top">
+          <span class="ctrl-name">Builder revenue (Rs. M)</span>
+          <span class="ctrl-val" id="v-rev">4,000</span>
+        </div>
+        <input type="range" id="rev" min="600" max="10000" step="100" value="4000">
+        <div class="ctrl-range"><span>600M</span><span>10,000M</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Financial loop summary</div>
+    <div class="summary-bar">
+      <div class="sum-item"><div class="sum-val" id="s-kibor">12.0%</div><div class="sum-lbl">KIBOR</div></div>
+      <div class="sum-divider"></div>
+      <div class="sum-item"><div class="sum-val" id="s-nbfc">15.0%</div><div class="sum-lbl">NBFC yield</div></div>
+      <div class="sum-divider"></div>
+      <div class="sum-item"><div class="sum-val" id="s-nim">2.0%</div><div class="sum-lbl">NBFC net NIM</div></div>
+      <div class="sum-divider"></div>
+      <div class="sum-item"><div class="sum-val" id="s-bank">15.5%</div><div class="sum-lbl">Mortgage rate</div></div>
+      <div class="sum-divider"></div>
+      <div class="sum-item"><div class="sum-val" id="s-gpm">25.0%</div><div class="sum-lbl">Builder margin</div></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Spread distribution across parties</span><span id="spread-total">—</span></div>
+      <div class="progress-track">
+        <div class="prog-seg" id="prog-nbfc" style="background:#4A3F8F;"></div>
+        <div class="prog-seg" id="prog-bank" style="background:#1A5C9E;"></div>
+        <div class="prog-seg" id="prog-builder" style="background:#C04A1A;"></div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:7px;">
+        <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:#4A3F8F;display:inline-block;"></span>NBFC NIM</span>
+        <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:#1A5C9E;display:inline-block;"></span>Bank arbitrage</span>
+        <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:#C04A1A;display:inline-block;"></span>Builder margin</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Party breakdown</div>
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot" style="background:var(--nbfc);"></div>
+          <span class="card-title">Specialized NBFC</span>
+          <span class="card-badge badge-nbfc">Construction</span>
+        </div>
+        <div class="card-hero">
+          <span class="hero-num" id="c-nbfc-gross" style="color:var(--nbfc);">15.0</span>
+          <span class="hero-unit">%</span>
+        </div>
+        <div class="hero-label">Gross construction yield</div>
+        <div class="card-rows">
+          <div class="card-row"><span class="row-label">KIBOR</span><span class="row-value" id="cr-kibor">12.0%</span></div>
+          <div class="card-row"><span class="row-label">NBFC spread</span><span class="row-value pos" id="cr-nbfc-sp">+3.0%</span></div>
+          <div class="card-row"><span class="row-label">Ops overhead</span><span class="row-value neg" id="cr-overhead">−1.0%</span></div>
+          <div class="card-row"><span class="row-label">Net NIM</span><span class="row-value pos" id="cr-nim">~2.0%</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot" style="background:var(--bank);"></div>
+          <span class="card-title">Partner bank / HBFC</span>
+          <span class="card-badge badge-bank">Take-out mortgage</span>
+        </div>
+        <div class="card-hero">
+          <span class="hero-num" id="c-bank-rate" style="color:var(--bank);">15.5</span>
+          <span class="hero-unit">%</span>
+        </div>
+        <div class="hero-label">Retail mortgage rate to buyer</div>
+        <div class="card-rows">
+          <div class="card-row"><span class="row-label">KIBOR</span><span class="row-value" id="cr-kibor2">12.0%</span></div>
+          <div class="card-row"><span class="row-label">Retail spread</span><span class="row-value pos" id="cr-bank-sp">+3.5%</span></div>
+          <div class="card-row"><span class="row-label">PMRC wholesale refinancing</span><span class="row-value">passed on</span></div>
+          <div class="card-row"><span class="row-label">Bank arbitrage (est.)</span><span class="row-value pos">~1.5–2.0%</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot" style="background:var(--builder);"></div>
+          <span class="card-title">Builder / developer</span>
+          <span class="card-badge badge-builder">SPV</span>
+        </div>
+        <div class="card-hero">
+          <span class="hero-num" id="c-gpm" style="color:var(--builder);">25.0</span>
+          <span class="hero-unit">%</span>
+        </div>
+        <div class="hero-label">Gross profit margin on project</div>
+        <div class="card-rows">
+          <div class="card-row"><span class="row-label">Revenue (Rs. M)</span><span class="row-value" id="cr-rev">4,000</span></div>
+          <div class="card-row"><span class="row-label">Total cost (Rs. M)</span><span class="row-value" id="cr-cost">3,000</span></div>
+          <div class="card-row"><span class="row-label">Gross profit (Rs. M)</span><span class="row-value pos" id="cr-profit">1,000</span></div>
+          <div class="card-row"><span class="row-label">Est. net ROI range</span><span class="row-value pos">10–20%</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">10-year projection — builder cumulative profit</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Projects (cumulative)</th>
+            <th>Revenue (Rs. M)</th>
+            <th>Cost (Rs. M)</th>
+            <th>Gross profit (Rs. M)</th>
+            <th>Cumulative profit</th>
+          </tr>
+        </thead>
+        <tbody id="proj-tbody"></tbody>
+      </table>
+      <p class="footnote">Assumes one new SPV project added per year · gross margin held constant · no reinvestment compounding · KIBOR spread fixed at current inputs</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function f1(n) { return n.toFixed(1); }
+function f2(n) { return n.toFixed(2); }
+function fM(n) { return Math.round(n).toLocaleString(); }
+
+function update() {
+  const kibor    = parseFloat(document.getElementById('kibor').value);
+  const nbfcSp   = parseFloat(document.getElementById('nbfc-sp').value);
+  const bankSp   = parseFloat(document.getElementById('bank-sp').value);
+  const overhead = parseFloat(document.getElementById('overhead').value);
+  const cost     = parseFloat(document.getElementById('cost').value);
+  const rev      = parseFloat(document.getElementById('rev').value);
+
+  document.getElementById('v-kibor').textContent   = f1(kibor) + '%';
+  document.getElementById('v-nbfc-sp').textContent = f1(nbfcSp) + '%';
+  document.getElementById('v-bank-sp').textContent = f1(bankSp) + '%';
+  document.getElementById('v-overhead').textContent= f1(overhead) + '%';
+  document.getElementById('v-cost').textContent    = fM(cost);
+  document.getElementById('v-rev').textContent     = fM(rev);
+
+  const nbfcGross = kibor + nbfcSp;
+  const nim       = nbfcSp - overhead;
+  const bankRate  = kibor + bankSp;
+  const profit    = rev - cost;
+  const gpm       = rev > 0 ? (profit / rev * 100) : 0;
+
+  document.getElementById('s-kibor').textContent  = f1(kibor) + '%';
+  document.getElementById('s-nbfc').textContent   = f1(nbfcGross) + '%';
+  document.getElementById('s-nim').textContent    = f1(nim) + '%';
+  document.getElementById('s-bank').textContent   = f1(bankRate) + '%';
+  document.getElementById('s-gpm').textContent    = f1(gpm) + '%';
+
+  document.getElementById('c-nbfc-gross').textContent = f1(nbfcGross);
+  document.getElementById('cr-kibor').textContent     = f1(kibor) + '%';
+  document.getElementById('cr-kibor2').textContent    = f1(kibor) + '%';
+  document.getElementById('cr-nbfc-sp').textContent   = '+' + f1(nbfcSp) + '%';
+  document.getElementById('cr-overhead').textContent  = '−' + f1(overhead) + '%';
+  document.getElementById('cr-nim').textContent       = '~' + f1(nim) + '%';
+
+  document.getElementById('c-bank-rate').textContent  = f1(bankRate);
+  document.getElementById('cr-bank-sp').textContent   = '+' + f1(bankSp) + '%';
+
+  document.getElementById('c-gpm').textContent   = f1(gpm);
+  document.getElementById('cr-rev').textContent  = fM(rev);
+  document.getElementById('cr-cost').textContent = fM(cost);
+  document.getElementById('cr-profit').textContent = profit >= 0 ? fM(profit) : '−' + fM(Math.abs(profit));
+
+  const nimTotal     = nim;
+  const bankArb      = 1.75;
+  const builderShare = gpm;
+  const total        = nimTotal + bankArb + builderShare;
+
+  if (total > 0) {
+    document.getElementById('prog-nbfc').style.width    = (nimTotal / total * 100).toFixed(1) + '%';
+    document.getElementById('prog-bank').style.width    = (bankArb / total * 100).toFixed(1) + '%';
+    document.getElementById('prog-builder').style.width = (builderShare / total * 100).toFixed(1) + '%';
+    document.getElementById('spread-total').textContent = 'NIM ' + f1(nimTotal) + '% · Bank ~1.75% · Builder ' + f1(builderShare) + '%';
+  }
+
+  const tbody = document.getElementById('proj-tbody');
+  tbody.innerHTML = '';
+  let cumProfit = 0;
+  for (let yr = 1; yr <= 10; yr++) {
+    const projects = yr;
+    const yrRev    = rev * projects;
+    const yrCost   = cost * projects;
+    const yrProfit = yrRev - yrCost;
+    cumProfit      += profit;
+    const tr = document.createElement('tr');
+    const profitClass = yrProfit >= 0 ? 'pos' : 'neg';
+    tr.innerHTML = `
+      <td>${yr}</td>
+      <td>${projects}</td>
+      <td>${fM(yrRev)}</td>
+      <td>${fM(yrCost)}</td>
+      <td class="${profitClass}">${fM(yrProfit)}</td>
+      <td class="${profitClass}">${fM(cumProfit)}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+
+['kibor','nbfc-sp','bank-sp','overhead','cost','rev'].forEach(id => {
+  document.getElementById(id).addEventListener('input', update);
+});
+update();
+</script>
+</body>
+</html>
